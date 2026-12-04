@@ -34,6 +34,14 @@ dev = [
 odoo-mcp-server = "src.mcp.odoo.server:main"
 odoo-mcp-onboard = "src.core.local_onboarding:main"
 
+[tool.uv]
+# mcp's pyjwt[crypto] extra pulls in `cryptography` transitively. Versions
+# 46.0.4-50.x dropped win_arm64 wheels (only win_amd64), forcing `uv`/`pip`
+# to compile from source on Windows on ARM, which fails without a local
+# Rust + OpenSSL toolchain. Floor it at the first release that restored
+# win_arm64 wheels so installs on Windows ARM64 resolve to a prebuilt wheel.
+constraint-dependencies = ["cryptography>=51.0.0"]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 120
