@@ -252,7 +252,7 @@ server stdout remains reserved for MCP protocol messages.
 - After a local update, restart the local MCP client so it loads the new process.
 - If `odoo_ping` fails, verify the selected profile's URL, database, database login / username, API-key status, and transport version rule.
 - If remote Cowork setup is unavailable, ask the OpenCrane administrator to qualify the connector; do not substitute a shared API key or a repository import.
-- Windows on ARM64 is supported: `uv tool install` resolves prebuilt wheels for every dependency, including `cryptography`, so no local compiler toolchain is required. If `uv` tries to compile a dependency from source on Windows ARM64, update `uv` and retry — that indicates a stale resolver cache, not a missing platform wheel.
+- Windows on ARM64 is supported: `cryptography` and `pydantic-core`, the compiled dependencies in this project's chain, are floored at versions that ship prebuilt `win_arm64` wheels, so no local compiler toolchain is required. If `uv` still tries to compile a dependency from source on Windows ARM64 (look for "Building `<package>`" then a `maturin`/`cargo`/`link.exe` error in the log), it usually means the client is running on a CPython release newer than this project's floors cover prebuilt wheels for; file an issue naming the Python version the client's `uv` reports (`Python reports SOABI: ...` in the error) so the floor can be raised.
 
 ## Security reminder
 
