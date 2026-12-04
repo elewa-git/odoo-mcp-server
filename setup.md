@@ -252,6 +252,7 @@ server stdout remains reserved for MCP protocol messages.
 - After a local update, restart the local MCP client so it loads the new process.
 - If `odoo_ping` fails, verify the selected profile's URL, database, database login / username, API-key status, and transport version rule.
 - If remote Cowork setup is unavailable, ask the OpenCrane administrator to qualify the connector; do not substitute a shared API key or a repository import.
+- Windows on ARM64 is supported: `uv tool install` resolves prebuilt wheels for every dependency, including `cryptography`, so no local compiler toolchain is required. If `uv` tries to compile a dependency from source on Windows ARM64, update `uv` and retry — that indicates a stale resolver cache, not a missing platform wheel.
 
 ## Security reminder
 
